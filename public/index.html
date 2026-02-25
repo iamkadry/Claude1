@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#6366f1">
+  <title>Jars — Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- ── Add Entry Sheet ──────────────────────────────── -->
+  <div class="sheet-overlay" id="entry-sheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">New Entry</div>
+      <form class="sheet-form" id="entry-form">
+        <div class="type-toggle">
+          <button type="button" class="type-btn active expense" data-type="expense" id="btn-expense">
+            📤 Expense
+          </button>
+          <button type="button" class="type-btn income" data-type="income" id="btn-income">
+            📥 Income
+          </button>
+        </div>
+        <div class="field">
+          <label>Amount</label>
+          <input type="number" id="entry-amount" class="input-amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
+        </div>
+        <div class="field" id="entry-category-field">
+          <label>Category</label>
+          <select id="entry-category" required></select>
+        </div>
+        <div class="field">
+          <label>Description (optional)</label>
+          <input type="text" id="entry-desc" placeholder="What was this for?">
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="entry-date" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="entry-submit">Add Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Create Wallet Modal ──────────────────────────── -->
+  <div class="modal-overlay" id="create-wallet-modal">
+    <div class="modal">
+      <h2>New Wallet</h2>
+      <form class="modal-form" id="create-wallet-form">
+        <div class="field">
+          <label>Wallet Name</label>
+          <input type="text" id="wallet-name" placeholder="e.g. Home Budget" required>
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <div class="wallet-type-toggle">
+            <button type="button" class="wtype-btn active" data-wtype="personal" id="wtype-personal">
+              👤 Personal
+            </button>
+            <button type="button" class="wtype-btn" data-wtype="shared" id="wtype-shared">
+              👫 Shared
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Monthly Budget (optional)</label>
+          <input type="number" id="wallet-budget" placeholder="Leave blank for no limit" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div id="create-wallet-error" class="error-msg" style="display:none"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-create-wallet">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Join Wallet Modal ─────────────────────────────── -->
+  <div class="modal-overlay" id="join-wallet-modal">
+    <div class="modal">
+      <h2>Join a Wallet</h2>
+      <form class="modal-form" id="join-wallet-form">
+        <div class="field">
+          <label>Invite Code</label>
+          <input type="text" id="join-code" placeholder="e.g. ABC123" maxlength="6"
+            autocapitalize="characters" autocomplete="off" required>
+        </div>
+        <div id="join-wallet-error" class="error-msg" style="display:none"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-join-wallet">Cancel</button>
+          <button type="submit" class="btn btn-primary">Join</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast ─────────────────────────────────────────── -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
